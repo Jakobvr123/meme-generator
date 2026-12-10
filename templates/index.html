@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Meme Generator</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; background: #1e1e2e; color: #cdd6f4; }
+        .badge { background: #313244; padding: 8px 12px; border-radius: 6px; font-size: 0.9em; margin-bottom: 20px; border-left: 4px solid #89b4fa; }
+        form { display: flex; flex-direction: column; gap: 12px; background: #181825; padding: 20px; border-radius: 8px; }
+        input[type="text"], input[type="file"] { padding: 10px; border-radius: 4px; border: 1px solid #45475a; background: #313244; color: white; }
+        button { padding: 12px; background: #89b4fa; color: #11111b; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #b4befe; }
+        .result { margin-top: 25px; text-align: center; }
+        img { max-width: 100%; border-radius: 8px; border: 2px solid #45475a; }
+    </style>
+</head>
+<body>
+    <h1>Meme Generator</h1>
+    <div class="badge">Docker Container ID: <strong>{{ container_id }}</strong></div>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Izberi sliko:</label>
+        <input type="file" name="image" accept="image/*" required>
+
+        <label>Zgornji tekst:</label>
+        <input type="text" name="top_text" placeholder="KO KODA DELA V PRVO...">
+
+        <label>Spodnji tekst:</label>
+        <input type="text" name="bottom_text" placeholder="...AMPAK NE VEŠ ZAKAJ">
+
+        <button type="submit">Generiraj Meme</button>
+    </form>
+
+    {% if meme_data %}
+    <div class="result">
+        <h2>Generiran Meme:</h2>
+        <img src="data:image/png;base64,{{ meme_data }}" alt="Generated Meme">
+    </div>
+    {% endif %}
+</body>
+</html>
